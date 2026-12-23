@@ -21,7 +21,10 @@ for _name in ("librosa", "numpy"):
     try:
         __import__(_name)
     except ImportError:
-        sys.modules[_name] = types.ModuleType(_name)
+        _stub = types.ModuleType(_name)
+        if _name == "numpy":
+            _stub.inf = float("inf")  # used at module level in vocals.py
+        sys.modules[_name] = _stub
 
 import lyrics_sync
 import vocals
