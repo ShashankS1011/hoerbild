@@ -19,6 +19,7 @@ Python 3.10 or newer is required.
 
 - Keep changes focused: one fix or feature per pull request.
 - Make sure every file still compiles: `python -m py_compile *.py`
+- Run the lyrics parser tests (no audio needed): `python -m unittest discover -s tests -v`
 - Run an analysis from the command line on any audio file to check nothing broke:
   `python semantics.py some_file.wav --kompakt`
 - If you change the GUI, add a screenshot to the pull request.
